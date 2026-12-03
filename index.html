@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Ortografía - 6.º de Primaria</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .screen {
+            padding: 2rem;
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .config-group {
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rules-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-small {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+
+        .btn-small:hover {
+            background: #cbd5e1;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .rule-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.85rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .rule-chip:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .rule-chip input {
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .rule-chip.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .options-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .radio-card {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.85rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .radio-card:hover {
+            border-color: #93c5fd;
+        }
+
+        .radio-card.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .radio-card strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .radio-card span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .extra-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .seed-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .seed-box input {
+            padding: 0.45rem 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            width: 150px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        /* HUD DEL JUEGO */
+        .hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: #f8fafc;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .hud-item {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+        .badge-red { background: #fee2e2; color: #991b1b; }
+
+        .challenge-box {
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .challenge-type-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+
+        .instruction-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .text-display {
+            font-size: 1.35rem;
+            line-height: 2.1;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* MODO HUECOS */
+        .gap-input {
+            border: none;
+            border-bottom: 3px solid var(--primary);
+            background: #eff6ff;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 4px;
+            border-radius: 4px 4px 0 0;
+            outline: none;
+            margin: 0 2px;
+            transition: all 0.2s;
+        }
+
+        .gap-input:focus {
+            background: #dbeafe;
+            border-bottom-color: var(--accent);
+        }
+
+        .gap-input.correct {
+            background: #d1fae5;
+            border-bottom-color: var(--secondary);
+            color: #065f46;
+        }
+
+        .gap-input.wrong {
+            background: #fee2e2;
+            border-bottom-color: var(--danger);
+            color: #991b1b;
+        }
+
+        /* MODO INSPECTOR DE ERRORES */
+        .clickable-word {
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 6px;
+            transition: background 0.15s;
+            display: inline-block;
+        }
+
+        .clickable-word:hover {
+            background: #e2e8f0;
+        }
+
+        .clickable-word.edited {
+            background: #fef3c7;
+            border-bottom: 2px dashed var(--accent);
+            font-weight: 700;
+        }
+
+        .clickable-word.correct-word {
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .clickable-word.wrong-word {
+            background: #fee2e2;
+            color: #991b1b;
+            text-decoration: line-through;
+        }
+
+        .inline-editor {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .inline-editor input {
+            padding: 0.5rem 0.75rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* TECLADO DE TILDES */
+        .accent-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+            justify-content: center;
+        }
+
+        .key-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.45rem 0.85rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text);
+            box-shadow: 0 2px 0 #cbd5e1;
+            transition: all 0.1s;
+        }
+
+        .key-btn:hover {
+            background: #eff6ff;
+            border-color: var(--primary);
+        }
+
+        .key-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* FEEDBACK REGLA AL RESCATE */
+        .feedback-panel {
+            display: none;
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.25rem;
+            border-left: 5px solid;
+        }
+
+        .feedback-panel.success {
+            background: #ecfdf5;
+            border-color: var(--secondary);
+            color: #065f46;
+        }
+
+        .feedback-panel.error {
+            background: #fef2f2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .feedback-panel h4 {
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        .rule-explanation {
+            font-size: 0.92rem;
+            margin-top: 0.35rem;
+            padding-left: 0.75rem;
+            border-left: 2px solid currentColor;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* RESUMEN FINAL */
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-box .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .review-list {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-list ul {
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .review-list li {
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .screen { padding: 1.25rem; }
+            .text-display { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>✍️ Misión Ortografía · 6.º de Primaria</h1>
+        <p>Generador dinámico de textos, retos ortográficos y entrenamiento por normas</p>
+    </header>
+
+    <!-- PANTALLA 1: CONFIGURACIÓN -->
+    <div id="setup-screen" class="screen active">
+        <div class="config-group">
+            <div class="rules-header">
+                <span class="section-title">1. Elige las normas ortográficas que quieres practicar</span>
+                <div>
+                    <button type="button" class="btn-small" onclick="toggleAllRules(true)">Marcar todas</button>
+                    <button type="button" class="btn-small" onclick="toggleAllRules(false)">Desmarcar</button>
+                </div>
+            </div>
+            <div class="rules-grid" id="rules-container"></div>
+        </div>
+
+        <div class="config-group">
+            <div class="section-title">2. Selecciona el nivel de dificultad</div>
+            <div class="options-row" id="difficulty-container">
+                <div class="radio-card selected" data-val="inicial" onclick="selectCard('difficulty', this)">
+                    <strong>🌱 Inicial</strong>
+                    <span>Vocabulario y oraciones breves</span>
+                </div>
+                <div class="radio-card" data-val="moderada" onclick="selectCard('difficulty', this)">
+                    <strong>📘 Moderada</strong>
+                    <span>Oraciones compuestas y contexto</span>
+                </div>
+                <div class="radio-card" data-val="progresiva" onclick="selectCard('difficulty', this)">
+                    <strong>📈 Progresiva</strong>
+                    <span>Sube el nivel según aciertas</span>
+                </div>
+                <div class="radio-card" data-val="desafio" onclick="selectCard('difficulty', this)">
+                    <strong>🔥 Desafío</strong>
+                    <span>Párrafos completos y trampas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="config-group">
+            <div class="section-title">3. Modo de ejercicio</div>
+            <div class="options-row" id="mode-container">
+                <div class="radio-card selected" data-val="mixto" onclick="selectCard('mode', this)">
+                    <strong>🎲 Mixto</strong>
+                    <span>Combina huecos y caza de errores</span>
+                </div>
+                <div class="radio-card" data-val="huecos" onclick="selectCard('mode', this)">
+                    <strong>🧩 Completar huecos</strong>
+                    <span>Escribe la letra o tilde que falta</span>
+                </div>
+                <div class="radio-card" data-val="errores" onclick="selectCard('mode', this)">
+                    <strong>🔍 Inspector de textos</strong>
+                    <span>Localiza y corrige palabras mal escritas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="config-group" style="border-bottom: none; margin-bottom: 0.5rem;">
+            <div class="section-title">4. Opciones de reto</div>
+            <div class="extra-controls">
+                <label class="toggle-label">
+                    <input type="checkbox" id="timer-toggle" checked style="width:18px;height:18px;accent-color:var(--primary);">
+                    ⏱️ Activar contrarreloj (3 min)
+                </label>
+                <div class="seed-box">
+                    <label for="seed-input" style="font-weight:600;font-size:0.9rem;">🔑 Código de clase (opcional):</label>
+                    <input type="text" id="seed-input" placeholder="Ej: 6A-RETO" maxlength="12">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="startGame()">🚀 ¡Comenzar Misión!</button>
+    </div>
+
+    <!-- PANTALLA 2: JUEGO -->
+    <div id="game-screen" class="screen">
+        <div class="hud">
+            <div class="hud-item">Reto <span id="hud-progress" class="badge badge-blue">1 / 10</span></div>
+            <div class="hud-item">Puntos: <span id="hud-score" class="badge badge-green">0</span></div>
+            <div class="hud-item">Racha: <span id="hud-streak" class="badge badge-amber">0 🔥</span></div>
+            <div class="hud-item" id="hud-timer-box">⏱️ <span id="hud-timer" class="badge badge-blue">03:00</span></div>
+            <button class="btn-small" onclick="returnToMenu()">⚙️ Salir</button>
+        </div>
+
+        <div class="challenge-box">
+            <span class="challenge-type-tag" id="challenge-tag">COMPLETAR HUECOS</span>
+            <p class="instruction-text" id="challenge-instruction">Escribe en cada hueco la letra, grupo de letras o vocal con tilde que corresponde.</p>
+            
+            <div class="text-display" id="challenge-content"></div>
+
+            <!-- Editor emergente para modo Inspector -->
+            <div class="inline-editor" id="inline-editor">
+                <span>Corregir palabra:</span>
+                <input type="text" id="word-edit-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                <button class="btn-small" style="background:var(--primary);color:white;padding:0.55rem 1rem;" onclick="applyWordEdit()">Aplicar</button>
+                <button class="btn-small" onclick="cancelWordEdit()">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- Teclado rápido de caracteres especiales -->
+        <div class="accent-keyboard" id="accent-keyboard">
+            <button type="button" class="key-btn" onclick="insertChar('á')">á</button>
+            <button type="button" class="key-btn" onclick="insertChar('é')">é</button>
+            <button type="button" class="key-btn" onclick="insertChar('í')">í</button>
+            <button type="button" class="key-btn" onclick="insertChar('ó')">ó</button>
+            <button type="button" class="key-btn" onclick="insertChar('ú')">ú</button>
+            <button type="button" class="key-btn" onclick="insertChar('ü')">ü</button>
+            <button type="button" class="key-btn" onclick="insertChar('ñ')">ñ</button>
+            <button type="button" class="key-btn" onclick="insertChar('¿')">¿</button>
+            <button type="button" class="key-btn" onclick="insertChar('¡')">¡</button>
+        </div>
+
+        <div class="feedback-panel" id="feedback-panel">
+            <h4 id="feedback-title"></h4>
+            <div id="feedback-details"></div>
+        </div>
+
+        <div class="action-bar">
+            <button class="btn-primary" id="btn-check" onclick="checkAnswer()">✅ Comprobar respuesta</button>
+            <button class="btn-primary" id="btn-next" style="display:none;background:var(--secondary);" onclick="nextChallenge()">Siguiente reto ➡️</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 3: RESULTADOS -->
+    <div id="result-screen" class="screen">
+        <h2 style="text-align:center;color:var(--primary-dark);font-size:1.6rem;">🏆 ¡Misión completada!</h2>
+        <p style="text-align:center;color:var(--text-muted);" id="result-subtitle"></p>
+
+        <div class="summary-stats">
+            <div class="stat-box">
+                <div class="num" id="res-score">0</div>
+                <div>Puntuación total</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="res-accuracy">0%</div>
+                <div>Precisión</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="res-streak">0</div>
+                <div>Mejor racha</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" id="res-time">--:--</div>
+                <div>Tiempo empleado</div>
+            </div>
+        </div>
+
+        <div class="review-list" id="review-container">
+            <strong>📋 Cuaderno de repaso (palabras para reforzar):</strong>
+            <ul id="review-words-list"></ul>
+        </div>
+
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <button class="btn-primary" style="flex:1;" onclick="startGame()">🔄 Jugar otra partida nueva</button>
+            <button class="btn-secondary" onclick="returnToMenu()">⚙️ Cambiar normas o nivel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==========================================
+// 1. DEFINICIÓN DE NORMAS DE PRIMARIA
+// ==========================================
+const RULES = [
+    { id: 'acentuacion_general', name: 'Agudas, llanas y esdrújulas' },
+    { id: 'diptongos_hiatos', name: 'Diptongos e hiatos' },
+    { id: 'tilde_diacritica', name: 'Tilde diacrítica (tú/tu, él/el...)' },
+    { id: 'bv', name: 'Uso de B y V' },
+    { id: 'gj', name: 'Uso de G y J' },
+    { id: 'h', name: 'Uso de H (inicio e intercalada)' },
+    { id: 'lly', name: 'Uso de LL e Y' },
+    { id: 'czqu', name: 'Uso de C, Z, QU y CC' },
+    { id: 'homofonos', name: 'Homófonos (a ver/haber, hay/ahí...)' },
+    { id: 'mayus_punt', name: 'Mayúsculas y signos (¿? ¡!)' }
+];
+
+// ==========================================
+// 2. BANCO LÉXICO CON CATEGORÍA GRAMATICAL Y ORACIONES PROPIAS
+// ==========================================
+// cat: etiqueta gramatical/semántica estricta para encajar en plantillas combinables
+// sentences: array de oraciones variadas creadas específicamente para esa palabra
+const WORDS_DB = [
+    // --- ACENTUACIÓN GENERAL ---
+    {
+        word: "árbol", gap: [0, 1], wrong: "arbol", rule: "acentuacion_general", level: 1, cat: "sust_m_sg",
+        tip: "'Árbol' es llana y lleva tilde porque termina en consonante distinta de -n o -s.",
+        sentences: [
+            "El {w} centenario del parque da sombra a todo el paseo.",
+            "Plantamos un {w} frutal en el huerto del colegio.",
+            "Un pájaro construyó su nido en la copa de aquel {w}."
+        ]
+    },
+    {
+        word: "canción", gap: [5, 1], wrong: "cancion", rule: "acentuacion_general", level: 1, cat: "sust_f_sg",
+        tip: "'Canción' es aguda y lleva tilde porque termina en -n.",
+        sentences: [
+            "Ensayamos una {w} nueva para el festival de fin de curso.",
+            "Esa {w} tiene una melodía muy pegadiza que todos tararean.",
+            "El coro interpretó la {w} con gran entusiasmo."
+        ]
+    },
+    {
+        word: "brújula", gap: [2, 1], wrong: "brujula", rule: "acentuacion_general", level: 1, cat: "sust_f_sg",
+        tip: "'Brújula' es esdrújula y todas las esdrújulas llevan tilde.",
+        sentences: [
+            "La aguja de la {w} señala siempre hacia el norte magnético.",
+            "Gracias a la {w} pudimos orientarnos en mitad del bosque.",
+            "Guardamos el mapa y la {w} dentro de la mochila."
+        ]
+    },
+    {
+        word: "césped", gap: [1, 1], wrong: "cesped", rule: "acentuacion_general", level: 2, cat: "sust_m_sg",
+        tip: "'Césped' es llana acabada en -d, por lo que lleva tilde.",
+        sentences: [
+            "El jardinero cortó el {w} del estadio antes del partido.",
+            "Nos sentamos sobre el {w} recién regado a leer un rato.",
+            "No está permitido pisar el {w} de esa zona del jardín."
+        ]
+    },
+    {
+        word: "exámenes", gap: [2, 1], wrong: "examenes", rule: "acentuacion_general", level: 2, cat: "sust_m_pl",
+        tip: "'Exámenes' es esdrújula (a diferencia de 'examen', que es llana sin tilde).",
+        sentences: [
+            "Los {w} del tercer trimestre empiezan la próxima semana.",
+            "Repasamos todos los esquemas antes de los {w} finales.",
+            "Tras terminar los {w}, celebramos una fiesta en clase."
+        ]
+    },
+    {
+        word: "difícil", gap: [3, 1], wrong: "dificil", rule: "acentuacion_general", level: 1, cat: "adj_sg",
+        tip: "'Difícil' es llana terminada en -l, por tanto lleva tilde.",
+        sentences: [
+            "Resolvimos un acertijo matemático bastante {w} en equipo.",
+            "Al principio parecía una prueba muy {w}, pero lo logramos.",
+            "El último nivel del juego requiere superar un reto {w}."
+        ]
+    },
+    {
+        word: "atmósfera", gap: [3, 1], wrong: "atmosfera", rule: "acentuacion_general", level: 2, cat: "sust_f_sg",
+        tip: "'Atmósfera' es esdrújula y lleva tilde siempre.",
+        sentences: [
+            "La {w} terrestre nos protege de las radiaciones solares.",
+            "Estudiamos las distintas capas de la {w} en Ciencias Naturales.",
+            "Sin la {w}, la vida en nuestro planeta sería imposible."
+        ]
+    },
+    {
+        word: "compás", gap: [4, 1], wrong: "compas", rule: "acentuacion_general", level: 2, cat: "sust_m_sg",
+        tip: "'Compás' es aguda acabada en -s.",
+        sentences: [
+            "Utiliza el {w} para trazar una circunferencia exacta.",
+            "Olvidé el {w} y la escuadra en la mesa de dibujo.",
+            "El músico marcaba el {w} de la pieza con la batuta."
+        ]
+    },
+    {
+        word: "relámpago", gap: [3, 1], wrong: "relampago", rule: "acentuacion_general", level: 2, cat: "sust_m_sg",
+        tip: "'Relámpago' es esdrújula y siempre lleva tilde.",
+        sentences: [
+            "Un {w} iluminó el cielo nocturno justo antes del trueno.",
+            "Vimos el resplandor de un {w} a lo lejos sobre la sierra.",
+            "El corredor salió rápido como un {w} tras el pitido."
+        ]
+    },
+
+    // --- DIPTONGOS E HIATOS ---
+    {
+        word: "país", gap: [2, 1], wrong: "pais", rule: "diptongos_hiatos", level: 1, cat: "sust_m_sg",
+        tip: "Hiato de vocal abierta (a) + vocal cerrada tónica (í): siempre lleva tilde.",
+        sentences: [
+            "Visitamos un {w} vecino durante las vacaciones de verano.",
+            "Cada {w} conserva sus propias tradiciones y gastronomía.",
+            "Localizamos ese {w} en el mapamundi de la clase."
+        ]
+    },
+    {
+        word: "baúl", gap: [2, 1], wrong: "baul", rule: "diptongos_hiatos", level: 1, cat: "sust_m_sg",
+        tip: "La vocal cerrada (ú) es tónica junto a una abierta (a), formando hiato con tilde.",
+        sentences: [
+            "Encontramos fotografías antiguas dentro de un viejo {w} de madera.",
+            "Guardamos los disfraces de teatro en el {w} del desván.",
+            "La llave oxidada abría el candado de aquel misterioso {w}."
+        ]
+    },
+    {
+        word: "murciélago", gap: [5, 1], wrong: "murcielago", rule: "diptongos_hiatos", level: 2, cat: "sust_m_sg",
+        tip: "Diptongo en palabra esdrújula: la tilde va sobre la vocal abierta (é).",
+        sentences: [
+            "El {w} es el único mamífero capaz de volar activamente.",
+            "Al anochecer vimos salir un {w} de la cueva.",
+            "El {w} utiliza la ecolocalización para orientarse en la oscuridad."
+        ]
+    },
+    {
+        word: "aéreo", gap: [1, 1], wrong: "aereo", rule: "diptongos_hiatos", level: 3, cat: "adj_m_sg",
+        tip: "Hiato de dos vocales abiertas (a-e-re-o) que forma palabra esdrújula.",
+        sentences: [
+            "El transporte {w} permite cruzar océanos en pocas horas.",
+            "Observamos el paisaje desde un puente {w} sobre el valle.",
+            "El tráfico {w} se reorganizó debido a la intensa niebla."
+        ]
+    },
+    {
+        word: "vehículo", gap: [3, 1], wrong: "vehiculo", rule: "diptongos_hiatos", level: 2, cat: "sust_m_sg",
+        tip: "La 'h' intercalada no impide el hiato entre 'e' e 'í' tónica.",
+        sentences: [
+            "Ese {w} eléctrico no emite gases contaminantes al circular.",
+            "El conductor detuvo su {w} ante el paso de peatones.",
+            "Revisaron las ruedas del {w} antes de emprender el viaje."
+        ]
+    },
+    {
+        word: "sonreír", gap: [5, 1], wrong: "sonreir", rule: "diptongos_hiatos", level: 2, cat: "verb_inf",
+        tip: "Hiato de vocal abierta + vocal cerrada tónica (í).",
+        sentences: [
+            "Aquella anécdota tan divertida hizo {w} a toda la clase.",
+            "Es imposible no {w} cuando escuchas sus ocurrencias.",
+            "Al ver la sorpresa preparada, comenzó a {w} de alegría."
+        ]
+    },
+    {
+        word: "geografía", gap: [7, 1], wrong: "geografia", rule: "diptongos_hiatos", level: 2, cat: "sust_f_sg",
+        tip: "Hiato de vocal cerrada tónica (í) + vocal abierta (a).",
+        sentences: [
+            "En {w} aprendimos los principales sistemas montañosos de Europa.",
+            "La {w} de esta región combina costas escarpadas y valles verdes.",
+            "Consultamos el atlas de {w} para ubicar las capitales."
+        ]
+    },
+
+    // --- TILDE DIACRÍTICA ---
+    {
+        word: "tú", gap: [1, 1], wrong: "tu", rule: "tilde_diacritica", level: 1, cat: "pron_2s",
+        tip: "'Tú' lleva tilde cuando es pronombre personal (a diferencia del posesivo 'tu').",
+        sentences: [
+            "Solo {w} conoces la combinación secreta de esta caja.",
+            "¿Podrás venir {w} mañana al entrenamiento de baloncesto?",
+            "Si {w} preparas los carteles, yo me encargo de recortarlos."
+        ]
+    },
+    {
+        word: "él", gap: [0, 1], wrong: "el", rule: "tilde_diacritica", level: 1, cat: "pron_3s",
+        tip: "'Él' lleva tilde cuando es pronombre personal (no artículo).",
+        sentences: [
+            "Todo el grupo confía en que {w} resolverá el enigma.",
+            "Este cuaderno de dibujo le pertenece a {w}.",
+            "Fue {w} quien propuso la idea de crear un huerto escolar."
+        ]
+    },
+    {
+        word: "té", gap: [1, 1], wrong: "te", rule: "tilde_diacritica", level: 2, cat: "sust_m_sg",
+        tip: "'Té' lleva tilde cuando se refiere a la bebida o infusión.",
+        sentences: [
+            "Mi abuela prepara cada tarde una taza de {w} con menta.",
+            "En aquel país es costumbre ofrecer {w} caliente a los invitados.",
+            "Probamos un {w} aromático con un toque de limón."
+        ]
+    },
+    {
+        word: "sé", gap: [1, 1], wrong: "se", rule: "tilde_diacritica", level: 2, cat: "verb_1s",
+        tip: "'Sé' lleva tilde cuando pertenece al verbo saber o al verbo ser.",
+        sentences: [
+            "Todavía no {w} qué libro elegiré para la lectura de este mes.",
+            "Ya {w} cómo funciona la brújula gracias a la explicación de ayer.",
+            "No {w} si llegaremos a tiempo antes de que cierren el museo."
+        ]
+    },
+    {
+        word: "más", gap: [1, 1], wrong: "mas", rule: "tilde_diacritica", level: 1, cat: "adv_cant",
+        tip: "'Más' lleva tilde cuando indica cantidad.",
+        sentences: [
+            "Necesitamos {w} cartulinas azules para terminar el mural.",
+            "Este año hemos leído muchos {w} libros que el curso pasado.",
+            "Cuanto {w} practiques el cálculo mental, más rápido lo harás."
+        ]
+    },
+
+    // --- B Y V ---
+    {
+        word: "estaba", gap: [4, 1], wrong: "estava", rule: "bv", level: 1, cat: "verb_imp_3s",
+        tip: "Las terminaciones -aba del pretérito imperfecto de indicativo se escriben siempre con 'b'.",
+        sentences: [
+            "La puerta de la biblioteca {w} abierta cuando llegamos.",
+            "El cielo {w} completamente despejado al amanecer.",
+            "Mi compañero {w} concentrado resolviendo el problema."
+        ]
+    },
+    {
+        word: "anduvo", gap: [4, 1], wrong: "andubo", rule: "bv", level: 2, cat: "verb_perf_3s",
+        tip: "Las formas del pretérito perfecto simple de andar, estar y tener se escriben con 'v'.",
+        sentences: [
+            "El senderista {w} durante tres horas hasta alcanzar la cima.",
+            "Nuestro equipo {w} muy cerca de conseguir el primer puesto.",
+            "El explorador {w} por caminos desconocidos toda la mañana."
+        ]
+    },
+    {
+        word: "amabilidad", gap: [3, 1], wrong: "amavilidad", rule: "bv", level: 1, cat: "sust_f_sg",
+        tip: "Las palabras terminadas en -bilidad se escriben con 'b' (excepto movilidad y civilidad).",
+        sentences: [
+            "La bibliotecaria nos atendió con enorme {w} y paciencia.",
+            "Agradecimos la {w} con la que nos recibieron en el museo.",
+            "Tratar a los demás con {w} mejora la convivencia del aula."
+        ]
+    },
+    {
+        word: "octavo", gap: [4, 1], wrong: "octabo", rule: "bv", level: 1, cat: "adj_m_sg",
+        tip: "Los adjetivos terminados en -avo, -ave, -evo, -eve, -ivo se escriben con 'v'.",
+        sentences: [
+            "Nuestro corredor cruzó la meta en {w} lugar tras un gran esfuerzo.",
+            "Hoy leemos el {w} capítulo de nuestra novela de aventuras.",
+            "El equipo ascendió hasta el {w} puesto de la clasificación."
+        ]
+    },
+    {
+        word: "hervir", gap: [3, 1], wrong: "herbir", rule: "bv", level: 2, cat: "verb_inf",
+        tip: "Los verbos hervir, servir y vivir se escriben con 'v'.",
+        sentences: [
+            "El agua empieza a {w} cuando alcanza los cien grados.",
+            "Hay que dejar {w} la pasta durante diez minutos exactos.",
+            "Vimos burbujas en el cazo en cuanto empezó a {w}."
+        ]
+    },
+    {
+        word: "advertencia", gap: [2, 1], wrong: "adbertencia", rule: "bv", level: 3, cat: "sust_f_sg",
+        tip: "Detrás de la consonante 'd' siempre se escribe 'v'.",
+        sentences: [
+            "El cartel mostraba una clara {w} sobre el suelo resbaladizo.",
+            "Hicimos caso a la {w} del guía y no nos salimos del sendero.",
+            "La señal luminosa sirve de {w} para los conductores."
+        ]
+    },
+    {
+        word: "contribuir", gap: [6, 1], wrong: "contrivuir", rule: "bv", level: 2, cat: "verb_inf",
+        tip: "Los verbos terminados en -buir se escriben siempre con 'b'.",
+        sentences: [
+            "Todos podemos {w} a mantener limpio el patio del colegio.",
+            "Reciclar el papel ayuda a {w} al cuidado del medioambiente.",
+            "Cada grupo quiso {w} con ideas originales para la obra."
+        ]
+    },
+
+    // --- G Y J ---
+    {
+        word: "proteger", gap: [5, 1], wrong: "protejer", rule: "gj", level: 1, cat: "verb_inf",
+        tip: "Los verbos terminados en -ger y -gir se escriben con 'g' (excepto tejer y crujir).",
+        sentences: [
+            "Debemos {w} los bosques y ríos para conservar la fauna.",
+            "La crema solar sirve para {w} la piel durante el verano.",
+            "El casco es obligatorio para {w} la cabeza al ir en bicicleta."
+        ]
+    },
+    {
+        word: "equipaje", gap: [6, 1], wrong: "equipage", rule: "gj", level: 1, cat: "sust_m_sg",
+        tip: "Las palabras terminadas en -aje y -eje se escriben con 'j'.",
+        sentences: [
+            "Preparamos el {w} la noche anterior a la excursión.",
+            "Facturamos todo el {w} en el mostrador del aeropuerto.",
+            "No olvides etiquetar tu {w} con tu nombre y teléfono."
+        ]
+    },
+    {
+        word: "conduje", gap: [5, 1], wrong: "conduge", rule: "gj", level: 2, cat: "verb_perf_1s",
+        tip: "Los verbos terminados en -ducir llevan 'j' en su pretérito perfecto simple.",
+        sentences: [
+            "Ayer {w} el coche teledirigido por todo el circuito sin chocar.",
+            "Durante la obra teatral {w} a los espectadores hasta sus asientos.",
+            "En el simulador {w} una nave espacial entre asteroides."
+        ]
+    },
+    {
+        word: "ecología", gap: [5, 1], wrong: "ecolojía", rule: "gj", level: 2, cat: "sust_f_sg",
+        tip: "Las palabras terminadas en -logía se escriben siempre con 'g'.",
+        sentences: [
+            "La {w} estudia las relaciones entre los seres vivos y su entorno.",
+            "Dedicamos la semana cultural a proyectos sobre {w} y reciclaje.",
+            "Gracias a la {w} comprendemos cómo proteger los ecosistemas."
+        ]
+    },
+    {
+        word: "cigüeña", gap: [2, 2], wrong: "cigueña", rule: "gj", level: 2, cat: "sust_f_sg",
+        tip: "Se escribe diéresis (ü) para que suene la 'u' en las sílabas güe, güi.",
+        sentences: [
+            "Una {w} construyó su enorme nido en lo alto del campanario.",
+            "En primavera regresan muchas aves migratorias, como la {w}.",
+            "Observamos con prismáticos cómo la {w} alimentaba a sus pollos."
+        ]
+    },
+    {
+        word: "exigente", gap: [3, 1], wrong: "exijente", rule: "gj", level: 3, cat: "adj_sg",
+        tip: "Las palabras terminadas en -gente y -gencia se escriben con 'g'.",
+        sentences: [
+            "El entrenamiento de gimnasia fue muy {w}, pero mejoramos mucho.",
+            "Nuestro entrenador es {w} porque sabe de lo que somos capaces.",
+            "Superamos una prueba muy {w} de comprensión lectora."
+        ]
+    },
+
+    // --- H ---
+    {
+        word: "hielo", gap: [0, 1], wrong: "ielo", rule: "h", level: 1, cat: "sust_m_sg",
+        tip: "Se escriben con 'h' todas las palabras que empiezan por los diptongos hie-, hue-, hui-.",
+        sentences: [
+            "El agua de los charcos se convirtió en {w} durante la helada.",
+            "Los bloques de {w} flotaban en el agua fría del experimento.",
+            "Al calentarse al sol, el {w} se derrite y pasa a estado líquido."
+        ]
+    },
+    {
+        word: "huella", gap: [0, 1], wrong: "uella", rule: "h", level: 1, cat: "sust_f_sg",
+        tip: "Las palabras que empiezan por hue- llevan 'h' inicial.",
+        sentences: [
+            "Descubrimos la {w} de un zorro marcada en el barro del camino.",
+            "Cada persona tiene una {w} dactilar única e irrepetible.",
+            "Los astronautas dejaron su {w} en la superficie de la Luna."
+        ]
+    },
+    {
+        word: "zanahoria", gap: [4, 1], wrong: "zanaoria", rule: "h", level: 2, cat: "sust_f_sg",
+        tip: "'Zanahoria' lleva 'h' intercalada entre vocales.",
+        sentences: [
+            "Añadimos {w} rallada a la ensalada para darle más color.",
+            "La {w} es una raíz comestible muy rica en vitaminas.",
+            "El conejo mordisqueaba una {w} fresca en su madriguera."
+        ]
+    },
+    {
+        word: "almohada", gap: [4, 1], wrong: "almoada", rule: "h", level: 2, cat: "sust_f_sg",
+        tip: "'Almohada' se escribe con 'h' intercalada.",
+        sentences: [
+            "Apoyó la cabeza sobre la {w} y se quedó dormido al instante.",
+            "Colocamos una funda limpia en cada {w} del albergue.",
+            "Aquella {w} tan blanda resultaba muy cómoda tras la excursión."
+        ]
+    },
+    {
+        word: "humedad", gap: [0, 1], wrong: "umedad", rule: "h", level: 1, cat: "sust_f_sg",
+        tip: "Las palabras que empiezan por hum- seguido de vocal llevan 'h'.",
+        sentences: [
+            "El higrómetro mide el porcentaje de {w} que hay en el aire.",
+            "La {w} de la mañana cubrió de rocío todas las hojas del jardín.",
+            "En las selvas tropicales la {w} ambiental es muy elevada."
+        ]
+    },
+    {
+        word: "deshacer", gap: [3, 1], wrong: "desacer", rule: "h", level: 3, cat: "verb_inf",
+        tip: "Los compuestos y derivados de 'hacer' conservan la 'h'.",
+        sentences: [
+            "Tuvimos que {w} el nudo con mucho cuidado para no romper la cuerda.",
+            "Al volver del campamento hay que {w} la maleta y ordenar la ropa.",
+            "El calor del sol empezó a {w} el muñeco de nieve."
+        ]
+    },
+
+    // --- LL E Y ---
+    {
+        word: "castillo", gap: [6, 2], wrong: "castiyo", rule: "lly", level: 1, cat: "sust_m_sg",
+        tip: "Las palabras terminadas en -illo e -illa se escriben con 'll'.",
+        sentences: [
+            "Visitamos un antiguo {w} medieval situado en lo alto de la colina.",
+            "Las murallas del {w} estaban construidas con enormes bloques de piedra.",
+            "En la playa construimos un {w} de arena con torres y foso."
+        ]
+    },
+    {
+        word: "proyectar", gap: [3, 1], wrong: "prollectar", rule: "lly", level: 2, cat: "verb_inf",
+        tip: "Se escribe 'y' después de los prefijos ad-, dis-, sub- y en la sílaba -yec-.",
+        sentences: [
+            "Vamos a {w} el documental sobre el sistema solar en la pantalla.",
+            "El arquitecto empezó a {w} los planos del nuevo polideportivo.",
+            "Encendimos el cañón para {w} las diapositivas de la exposición."
+        ]
+    },
+    {
+        word: "construyó", gap: [7, 1], wrong: "construlló", rule: "lly", level: 2, cat: "verb_perf_3s",
+        tip: "Formas verbales con sonido consonántico /y/ cuyo infinitivo no tiene ni 'll' ni 'y'.",
+        sentences: [
+            "El ingeniero romano {w} un acueducto que sigue en pie hoy día.",
+            "Nuestro grupo {w} una maqueta de un volcán con papel reciclado.",
+            "La golondrina {w} su nido debajo del alero del tejado."
+        ]
+    },
+    {
+        word: "zambullirse", gap: [5, 2], wrong: "zambuyirse", rule: "lly", level: 3, cat: "verb_inf",
+        tip: "Los verbos terminados en -ullir se escriben con 'll'.",
+        sentences: [
+            "Los nadadores esperaron la señal para {w} en la piscina.",
+            "Vimos a los delfines saltar y {w} entre las olas del mar.",
+            "En verano nos encanta {w} en el agua fresca del río."
+        ]
+    },
+    {
+        word: "trayecto", gap: [3, 1], wrong: "trallecto", rule: "lly", level: 2, cat: "sust_m_sg",
+        tip: "Las palabras que contienen la sílaba -yec- se escriben con 'y'.",
+        sentences: [
+            "El {w} en autobús desde el colegio hasta el museo dura veinte minutos.",
+            "Durante todo el {w} estuvimos cantando canciones populares.",
+            "Calculamos la distancia del {w} sobre el plano de la ciudad."
+        ]
+    },
+
+    // --- C, Z, QU, CC ---
+    {
+        word: "dirección", gap: [4, 2], wrong: "direción", rule: "czqu", level: 2, cat: "sust_f_sg",
+        tip: "Se escribe con -cc- porque en su familia léxica existe 'director' (con -ct-).",
+        sentences: [
+            "Escribe claramente la {w} postal en el sobre antes de enviarlo.",
+            "El viento soplaba con fuerza en {w} norte.",
+            "Seguimos las flechas que indicaban la {w} hacia la salida."
+        ]
+    },
+    {
+        word: "actriz", gap: [5, 1], wrong: "actris", rule: "czqu", level: 1, cat: "sust_f_sg",
+        tip: "Se escribe con -z final porque su plural es 'actrices'.",
+        sentences: [
+            "La {w} principal recibió una gran ovación al finalizar la función.",
+            "Cada {w} memorizó su guion para la obra de teatro escolar.",
+            "Entrevistamos a la {w} protagonista en el periódico del colegio."
+        ]
+    },
+    {
+        word: "poquito", gap: [2, 2], wrong: "pokito", rule: "czqu", level: 1, cat: "adv_cant",
+        tip: "Delante de 'e' e 'i' el sonido /k/ se representa con 'qu'.",
+        sentences: [
+            "Solo falta un {w} de pintura verde para acabar el paisaje.",
+            "Si nos esforzamos un {w} más, terminaremos antes del recreo.",
+            "Añade un {w} de sal a la masa antes de amasarla."
+        ]
+    },
+    {
+        word: "avances", gap: [4, 1], wrong: "avanzes", rule: "czqu", level: 2, cat: "sust_m_pl",
+        tip: "Delante de 'e' e 'i' se escribe 'c' (plural de avance / avanzar).",
+        sentences: [
+            "Los {w} científicos han mejorado mucho las comunicaciones.",
+            "Cada semana anotamos los {w} de nuestro experimento con plantas.",
+            "La exposición mostraba los grandes {w} tecnológicos del siglo."
+        ]
+    },
+    {
+        word: "calefacción", gap: [6, 2], wrong: "calefación", rule: "czqu", level: 3, cat: "sust_f_sg",
+        tip: "Se escribe con -cc- (relacionada con calefactor).",
+        sentences: [
+            "En invierno encendemos la {w} para mantener el aula confortable.",
+            "Conviene bajar la {w} y abrigarse bien para ahorrar energía.",
+            "El técnico revisó los radiadores de la {w} antes del frío."
+        ]
+    },
+
+    // --- HOMÓFONOS ---
+    {
+        word: "haber", gap: [0, 2], wrong: "a ver", rule: "homofonos", level: 2, cat: "verb_aux",
+        tip: "'Haber' es verbo (infinitivo); 'a ver' es preposición + verbo ver.",
+        sentences: [
+            "Tiene que {w} una solución lógica para este acertijo.",
+            "Nos alegramos mucho de {w} participado en la carrera solidaria.",
+            "Debería {w} más papeleras de reciclaje en el parque."
+        ]
+    },
+    {
+        word: "ahí", gap: [0, 3], wrong: "hay", rule: "homofonos", level: 2, cat: "adv_lugar",
+        tip: "'Ahí' es adverbio de lugar; 'hay' es del verbo haber; '¡ay!' es exclamación.",
+        sentences: [
+            "Deja tu mochila justo {w}, encima de esa silla vacía.",
+            "Mira hacia {w} arriba: se ve perfectamente la estrella polar.",
+            "No te acerques demasiado por {w} porque el suelo está mojado."
+        ]
+    },
+    {
+        word: "hecho", gap: [0, 2], wrong: "echo", rule: "homofonos", level: 2, cat: "part_hacer",
+        tip: "'Hecho' lleva 'h' cuando es participio de hacer o sustantivo.",
+        sentences: [
+            "Has {w} un trabajo extraordinario en la redacción de hoy.",
+            "El experimento estaba tan bien {w} que funcionó a la primera.",
+            "¿Ya habéis {w} los ejercicios de matemáticas de la página diez?"
+        ]
+    },
+    {
+        word: "valla", gap: [0, 2], wrong: "vaya", rule: "homofonos", level: 3, cat: "sust_f_sg",
+        tip: "'Valla' con 'll' es un cercado o cartel; 'vaya' con 'y' es del verbo ir.",
+        sentences: [
+            "Pintamos de blanco la {w} de madera que rodea el huerto.",
+            "El atleta saltó la última {w} sin rozarla y ganó la carrera.",
+            "Colocaron una {w} metálica para proteger la zona en obras."
+        ]
+    },
+    {
+        word: "a ver", gap: [0, 3], wrong: "haber", rule: "homofonos", level: 2, cat: "expr_aver",
+        tip: "'A ver' (preposición 'a' + verbo 'ver') se usa para mirar o comprobar algo.",
+        sentences: [
+            "Vamos {w} qué sorpresa nos han preparado en el laboratorio.",
+            "Asómate a la ventana {w} si ya ha dejado de llover.",
+            "¡{w} quién consigue resolver primero este cálculo mental!"
+        ]
+    },
+
+    // --- MAYÚSCULAS Y PUNTUACIÓN ---
+    {
+        word: "¿Dónde", gap: [0, 2], wrong: "Donde", rule: "mayus_punt", level: 1, cat: "interr_inicio",
+        tip: "En español es obligatorio abrir el signo de interrogación (¿) y poner tilde en interrogativos.",
+        sentences: [
+            "{w} guardaste los diccionarios después de la clase de Lengua?",
+            "{w} desemboca exactamente el río Tajo?",
+            "{w} nos reuniremos mañana antes de subir al autocar?"
+        ]
+    },
+    {
+        word: "¡Qué", gap: [0, 2], wrong: "Que", rule: "mayus_punt", level: 1, cat: "exclam_inicio",
+        tip: "Las exclamaciones llevan signo de apertura (¡) y tilde en 'qué'.",
+        sentences: [
+            "{w} alegría tan grande nos llevamos al ganar el concurso!",
+            "{w} vistas tan espectaculares se observan desde este mirador!",
+            "{w} buena idea tuviste al organizar el mural por equipos!"
+        ]
+    },
+    {
+        word: "Madrid", gap: [0, 1], wrong: "madrid", rule: "mayus_punt", level: 1, cat: "propio_lugar",
+        tip: "Los nombres propios de ciudades y lugares se escriben con mayúscula inicial.",
+        sentences: [
+            "El Museo del Prado se encuentra en el centro de {w}.",
+            "Nuestra clase viajó en tren desde {w} hasta Toledo.",
+            "La Comunidad de {w} celebra su fiesta regional el dos de mayo."
+        ]
+    },
+    {
+        word: "Guadalquivir", gap: [0, 1], wrong: "guadalquivir", rule: "mayus_punt", level: 2, cat: "propio_lugar",
+        tip: "Los nombres propios de ríos se escriben con mayúscula inicial.",
+        sentences: [
+            "El río {w} atraviesa varias ciudades históricas de Andalucía.",
+            "Estudiamos el curso del {w} desde su nacimiento hasta su desembocadura.",
+            "Muchos barcos remontan el {w} hasta el puerto de Sevilla."
+        ]
+    }
+];
+
+// ==========================================
+// 3. PLANTILLAS COMBINABLES CON VALIDACIÓN ESTRICTA DE CATEGORÍA
+// ==========================================
+// Solo se insertan palabras cuya propiedad `cat` esté permitida en cada hueco.
+const SLOT_TEMPLATES = [
+    { level: 1, cat: "sust_m_sg", text: "En el cuaderno de vocabulario escribimos una definición para el término {w}." },
+    { level: 1, cat: "sust_f_sg", text: "Durante la puesta en común hablamos sobre la palabra {w} y su significado." },
+    { level: 2, cat: "sust_m_sg", text: "El diccionario escolar explica con ejemplos claros cómo se utiliza un {w}." },
+    { level: 2, cat: "sust_f_sg", text: "En la redacción de ayer incluimos la palabra {w} con total precisión." },
+    { level: 2, cat: "verb_inf", text: "Aprender a {w} correctamente requiere práctica y atención." },
+    { level: 2, cat: "adj_sg", text: "Aquella tarea resultó más {w} de lo que habíamos imaginado al principio." },
+    { level: 2, cat: "propio_lugar", text: "Preparamos un trabajo de investigación sobre {w} para Ciencias Sociales." }
+];
+
+// ==========================================
+// 4. ESTADO DEL JUEGO Y GENERADOR ALEATORIO
+// ==========================================
+let state = {
+    selectedRules: RULES.map(r => r.id),
+    difficulty: 'inicial',
+    mode: 'mixto',
+    useTimer: true,
+    rng: Math.random,
+    challenges: [],
+    currentIndex: 0,
+    score: 0,
+    streak: 0,
+    maxStreak: 0,
+    correctItems: 0,
+    totalItems: 0,
+    failedWords: [],
+    timerInterval: null,
+    secondsLeft: 180,
+    secondsElapsed: 0,
+    activeInput: null,
+    selectedWordSpan: null,
+    checked: false
+};
+
+// Generador pseudoaleatorio con semilla (Mulberry32) para códigos de clase
+function createSeededRNG(seedStr) {
+    if (!seedStr || seedStr.trim() === '') return Math.random;
+    let h = 1779033703 ^ seedStr.length;
+    for (let i = 0; i < seedStr.length; i++) {
+        h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353);
+        h = h << 13 | h >>> 19;
+    }
+    return function() {
+        h = Math.imul(h ^ (h >>> 16), 2246822507);
+        h = Math.imul(h ^ (h >>> 13), 3266489909);
+        return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+}
+
+function randInt(max) {
+    return Math.floor(state.rng() * max);
+}
+
+function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = randInt(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+// ==========================================
+// 5. INICIALIZACIÓN DE INTERFAZ
+// ==========================================
+function initUI() {
+    const container = document.getElementById('rules-container');
+    container.innerHTML = '';
+    RULES.forEach(rule => {
+        const label = document.createElement('label');
+        label.className = 'rule-chip selected';
+        label.innerHTML = `
+            <input type="checkbox" value="${rule.id}" checked onchange="onRuleChange(this)">
+            <span>${rule.name}</span>
+        `;
+        container.appendChild(label);
+    });
+}
+
+function onRuleChange(checkbox) {
+    checkbox.parentElement.classList.toggle('selected', checkbox.checked);
+}
+
+function toggleAllRules(checked) {
+    document.querySelectorAll('#rules-container input').forEach(cb => {
+        cb.checked = checked;
+        cb.parentElement.classList.toggle('selected', checked);
+    });
+}
+
+function selectCard(group, el) {
+    document.querySelectorAll(`#${group}-container .radio-card`).forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state[group] = el.dataset.val;
+}
+
+// ==========================================
+// 6. MOTOR DE GENERACIÓN DE RETOS COHERENTES
+// ==========================================
+function pickSentenceForWord(wObj, targetLevel) {
+    // 1. Priorizar las oraciones propias de la palabra (100% coherentes)
+    const own = wObj.sentences || [];
+    // 2. Añadir plantillas compatibles estrictamente por categoría gramatical (cat)
+    const compatible = SLOT_TEMPLATES
+        .filter(t => t.cat === wObj.cat && t.level <= targetLevel)
+        .map(t => t.text);
+
+    const allOptions = [...own, ...compatible];
+    if (allOptions.length === 0) {
+        return "Escribe correctamente la palabra {w}.";
+    }
+    return allOptions[randInt(allOptions.length)];
+}
+
+function generateChallenges() {
+    const chosenRules = Array.from(document.querySelectorAll('#rules-container input:checked')).map(cb => cb.value);
+    if (chosenRules.length === 0) {
+        alert("Por favor, marca al menos una norma ortográfica para jugar.");
+        return false;
+    }
+    state.selectedRules = chosenRules;
+
+    let pool = WORDS_DB.filter(w => state.selectedRules.includes(w.rule));
+    if (pool.length === 0) pool = [...WORDS_DB];
+
+    const totalRounds = 10;
+    const generated = [];
+    let usedWords = new Set();
+
+    for (let i = 0; i < totalRounds; i++) {
+        let targetLevel = 1;
+        if (state.difficulty === 'inicial') targetLevel = 1;
+        else if (state.difficulty === 'moderada') targetLevel = 2;
+        else if (state.difficulty === 'desafio') targetLevel = 3;
+        else if (state.difficulty === 'progresiva') {
+            targetLevel = i < 3 ? 1 : (i < 7 ? 2 : 3);
+        }
+
+        let roundMode = state.mode;
+        if (roundMode === 'mixto') {
+            roundMode = (i % 2 === 0) ? 'huecos' : 'errores';
+        }
+
+        // Evitar repetir palabras hasta agotar el banco filtrado
+        let available = pool.filter(w => w.level <= targetLevel && !usedWords.has(w.word));
+        if (available.length < 3) {
+            available = pool.filter(w => !usedWords.has(w.word));
+        }
+        if (available.length < 3) {
+            usedWords.clear();
+            available = [...pool];
+        }
+        available = shuffle(available);
+
+        if (targetLevel <= 2) {
+            const wObj = available[0];
+            usedWords.add(wObj.word);
+            const tpl = pickSentenceForWord(wObj, targetLevel);
+            generated.push(buildChallengeObject(tpl, [wObj], roundMode));
+        } else {
+            // Nivel Desafío: párrafo coherente uniendo 2 o 3 oraciones propias distintas
+            const count = Math.min(3, available.length);
+            const selectedWords = available.slice(0, count);
+            selectedWords.forEach(w => usedWords.add(w.word));
+
+            const paragraph = buildCoherentParagraph(selectedWords, targetLevel);
+            generated.push(buildChallengeObject(paragraph, selectedWords, roundMode));
+        }
+    }
+
+    state.challenges = generated;
+    return true;
+}
+
+function buildCoherentParagraph(words, targetLevel) {
+    // Cada palabra conserva su propia oración semánticamente exacta y se enlazan con conectores discursivos naturales
+    const transitions = [
+        ["", "Además, ", "Por último, "],
+        ["En primer lugar, ", "Por otra parte, ", "Finalmente, "],
+        ["Durante la lectura observamos esto: ", "Más adelante apareció lo siguiente: ", "Para terminar, fijémonos en esto: "]
+    ];
+    const pack = transitions[randInt(transitions.length)];
+
+    return words.map((wObj, idx) => {
+        let sentence = pickSentenceForWord(wObj, targetLevel).replace('{w}', `[[${idx}]]`);
+        const prefix = pack[idx] || "";
+        if (prefix !== "") {
+            // Si la oración empieza con signo de apertura o mayúscula no propia, ajustar minúscula tras el conector
+            const firstChar = sentence.charAt(0);
+            const startsWithProper = sentence.startsWith('Madrid') || sentence.startsWith('Guadalquivir');
+            if (!startsWithProper && firstChar !== '¿' && firstChar !== '¡' && firstChar !== '[') {
+                sentence = firstChar.toLowerCase() + sentence.slice(1);
+            }
+        }
+        return prefix + sentence;
+    }).join(" ");
+}
+
+function buildChallengeObject(templateText, wordObjs, mode) {
+    let finalText = templateText;
+    if (finalText.includes('{w}')) {
+        finalText = finalText.replace('{w}', `[[0]]`);
+    }
+    return {
+        template: finalText,
+        targets: wordObjs,
+        mode: mode
+    };
+}
+
+// ==========================================
+// 7. CONTROL DE PARTIDA Y RENDERIZADO
+// ==========================================
+function startGame() {
+    const seedVal = document.getElementById('seed-input').value;
+    state.rng = createSeededRNG(seedVal);
+    state.useTimer = document.getElementById('timer-toggle').checked;
+
+    if (!generateChallenges()) return;
+
+    state.currentIndex = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.maxStreak = 0;
+    state.correctItems = 0;
+    state.totalItems = 0;
+    state.failedWords = [];
+    state.secondsLeft = 180;
+    state.secondsElapsed = 0;
+
+    showScreen('game-screen');
+    updateHUD();
+    startTimer();
+    renderChallenge();
+}
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function startTimer() {
+    clearInterval(state.timerInterval);
+    const timerBox = document.getElementById('hud-timer-box');
+    if (!state.useTimer) {
+        timerBox.style.display = 'none';
+        return;
+    }
+    timerBox.style.display = 'flex';
+    updateTimerDisplay();
+
+    state.timerInterval = setInterval(() => {
+        state.secondsLeft--;
+        state.secondsElapsed++;
+        updateTimerDisplay();
+        if (state.secondsLeft <= 0) {
+            clearInterval(state.timerInterval);
+            finishGame("¡Se acabó el tiempo!");
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, '0');
+    const s = String(state.secondsLeft % 60).padStart(2, '0');
+    const el = document.getElementById('hud-timer');
+    el.textContent = `${m}:${s}`;
+    el.className = state.secondsLeft <= 30 ? 'badge badge-red' : 'badge badge-blue';
+}
+
+function updateHUD() {
+    document.getElementById('hud-progress').textContent = `${state.currentIndex + 1} / ${state.challenges.length}`;
+    document.getElementById('hud-score').textContent = state.score;
+    document.getElementById('hud-streak').textContent = `${state.streak} 🔥`;
+}
+
+function renderChallenge() {
+    state.checked = false;
+    state.activeInput = null;
+    state.selectedWordSpan = null;
+
+    const ch = state.challenges[state.currentIndex];
+    const display = document.getElementById('challenge-content');
+    const feedback = document.getElementById('feedback-panel');
+    const btnCheck = document.getElementById('btn-check');
+    const btnNext = document.getElementById('btn-next');
+    const editor = document.getElementById('inline-editor');
+
+    feedback.style.display = 'none';
+    editor.style.display = 'none';
+    btnCheck.style.display = 'block';
+    btnNext.style.display = 'none';
+
+    if (ch.mode === 'huecos') {
+        document.getElementById('challenge-tag').textContent = '🧩 COMPLETAR HUECOS';
+        document.getElementById('challenge-instruction').textContent = 'Escribe en cada hueco la letra, grupo de letras o vocal con tilde que falta.';
+        
+        let html = ch.template;
+        ch.targets.forEach((t, idx) => {
+            const [start, len] = t.gap;
+            const before = t.word.slice(0, start);
+            const missing = t.word.slice(start, start + len);
+            const after = t.word.slice(start + len);
+            const width = Math.max(40, len * 24);
+            const inputHtml = `${before}<input type="text" class="gap-input" data-idx="${idx}" data-expected="${missing}" maxlength="${len + 3}" style="width:${width}px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">${after}`;
+            html = html.replace(`[[${idx}]]`, inputHtml);
+        });
+        display.innerHTML = html;
+
+        const inputs = display.querySelectorAll('.gap-input');
+        inputs.forEach(inp => {
+            inp.addEventListener('focus', () => state.activeInput = inp);
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !state.checked) checkAnswer();
+            });
+        });
+        if (inputs[0]) {
+            inputs[0].focus();
+            state.activeInput = inputs[0];
+        }
+
+    } else {
+        // MODO INSPECTOR DE TEXTOS
+        document.getElementById('challenge-tag').textContent = '🔍 INSPECTOR DE TEXTOS';
+        document.getElementById('challenge-instruction').textContent = 'Haz clic sobre las palabras que tengan alguna falta de ortografía para corregirlas.';
+
+        let rawText = ch.template;
+        ch.targets.forEach((t, idx) => {
+            rawText = rawText.replace(`[[${idx}]]`, `__TARGET_${idx}__`);
+        });
+
+        const tokens = rawText.split(/\s+/);
+        const htmlTokens = tokens.map(tok => {
+            const match = tok.match(/^(.*?)__TARGET_(\d+)__(.*)$/);
+            if (match) {
+                const [, pre, idxStr, post] = match;
+                const t = ch.targets[Number(idxStr)];
+                return `${pre}<span class="clickable-word" data-correct="${t.word}" data-original="${t.wrong}" data-is-error="true" data-tip="${t.tip}" onclick="openWordEditor(this)">${t.wrong}</span>${post}`;
+            } else {
+                const cleanMatch = tok.match(/^([¿¡"'(]*)([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)([.,;:?!"')]*)$/);
+                if (cleanMatch) {
+                    const [, pre, core, post] = cleanMatch;
+                    return `${pre}<span class="clickable-word" data-correct="${core}" data-original="${core}" data-is-error="false" onclick="openWordEditor(this)">${core}</span>${post}`;
+                }
+                return tok;
+            }
+        });
+        display.innerHTML = htmlTokens.join(' ');
+    }
+}
+
+// ==========================================
+// 8. EDITOR DE PALABRAS Y TECLADO DE TILDES
+// ==========================================
+function openWordEditor(spanEl) {
+    if (state.checked) return;
+    state.selectedWordSpan = spanEl;
+    const editor = document.getElementById('inline-editor');
+    const input = document.getElementById('word-edit-input');
+    editor.style.display = 'flex';
+    input.value = spanEl.textContent;
+    input.focus();
+    state.activeInput = input;
+
+    input.onkeydown = (e) => {
+        if (e.key === 'Enter') applyWordEdit();
+    };
+}
+
+function applyWordEdit() {
+    if (!state.selectedWordSpan) return;
+    const val = document.getElementById('word-edit-input').value.trim();
+    if (val !== '') {
+        state.selectedWordSpan.textContent = val;
+        if (val !== state.selectedWordSpan.dataset.original) {
+            state.selectedWordSpan.classList.add('edited');
+        } else {
+            state.selectedWordSpan.classList.remove('edited');
+        }
+    }
+    document.getElementById('inline-editor').style.display = 'none';
+}
+
+function cancelWordEdit() {
+    document.getElementById('inline-editor').style.display = 'none';
+}
+
+function insertChar(char) {
+    if (!state.activeInput) return;
+    const inp = state.activeInput;
+    const start = inp.selectionStart || inp.value.length;
+    const end = inp.selectionEnd || inp.value.length;
+    inp.value = inp.value.slice(0, start) + char + inp.value.slice(end);
+    inp.focus();
+    inp.setSelectionRange(start + 1, start + 1);
+}
+
+// ==========================================
+// 9. CORRECCIÓN Y FEEDBACK PEDAGÓGICO
+// ==========================================
+function checkAnswer() {
+    if (state.checked) return;
+    state.checked = true;
+    document.getElementById('inline-editor').style.display = 'none';
+
+    const ch = state.challenges[state.currentIndex];
+    let allCorrect = true;
+    let tipsHtml = [];
+
+    if (ch.mode === 'huecos') {
+        const inputs = document.querySelectorAll('.gap-input');
+        inputs.forEach(inp => {
+            state.totalItems++;
+            const userVal = inp.value.trim();
+            const expected = inp.dataset.expected;
+            const targetObj = ch.targets[Number(inp.dataset.idx)];
+
+            inp.disabled = true;
+            if (userVal === expected) {
+                inp.classList.add('correct');
+                state.correctItems++;
+            } else {
+                inp.classList.add('wrong');
+                inp.value = expected;
+                allCorrect = false;
+                registerFailedWord(targetObj);
+                tipsHtml.push(`<div class="rule-explanation"><strong>${targetObj.word}:</strong> ${targetObj.tip}</div>`);
+            }
+        });
+    } else {
+        const spans = document.querySelectorAll('.clickable-word');
+        spans.forEach(sp => {
+            const isError = sp.dataset.isError === 'true';
+            const expected = sp.dataset.correct;
+            const current = sp.textContent.trim();
+
+            if (isError) {
+                state.totalItems++;
+                if (current === expected) {
+                    sp.classList.remove('edited');
+                    sp.classList.add('correct-word');
+                    state.correctItems++;
+                } else {
+                    sp.classList.remove('edited');
+                    sp.classList.add('wrong-word');
+                    sp.insertAdjacentHTML('afterend', ` <span class="correct-word" style="padding:2px 5px;border-radius:6px;">${expected}</span>`);
+                    allCorrect = false;
+                    const tip = sp.dataset.tip;
+                    registerFailedWord({ word: expected, tip: tip });
+                    tipsHtml.push(`<div class="rule-explanation"><strong>${expected}:</strong> ${tip}</div>`);
+                }
+            } else {
+                if (current !== expected) {
+                    allCorrect = false;
+                    sp.classList.add('wrong-word');
+                    tipsHtml.push(`<div class="rule-explanation"><strong>${expected}</strong> ya estaba escrita correctamente.</div>`);
+                }
+            }
+        });
+    }
+
+    const feedback = document.getElementById('feedback-panel');
+    const title = document.getElementById('feedback-title');
+    const details = document.getElementById('feedback-details');
+
+    if (allCorrect) {
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const bonus = Math.min(state.streak * 10, 50);
+        state.score += 100 + bonus;
+        feedback.className = 'feedback-panel success';
+        title.textContent = `🎉 ¡Excelente! +${100 + bonus} puntos`;
+        details.innerHTML = ch.targets.map(t => `<div class="rule-explanation"><strong>${t.word}:</strong> ${t.tip}</div>`).join('');
+    } else {
+        state.streak = 0;
+        feedback.className = 'feedback-panel error';
+        title.textContent = '💡 Revisa la regla ortográfica para la próxima vez:';
+        details.innerHTML = tipsHtml.join('');
+    }
+
+    feedback.style.display = 'block';
+    updateHUD();
+
+    document.getElementById('btn-check').style.display = 'none';
+    const btnNext = document.getElementById('btn-next');
+    btnNext.style.display = 'block';
+    btnNext.textContent = (state.currentIndex === state.challenges.length - 1) ? '🏁 Ver resultados finales' : 'Siguiente reto ➡️';
+}
+
+function registerFailedWord(wordObj) {
+    if (!state.failedWords.some(w => w.word === wordObj.word)) {
+        state.failedWords.push(wordObj);
+    }
+}
+
+function nextChallenge() {
+    state.currentIndex++;
+    if (state.currentIndex >= state.challenges.length) {
+        finishGame("¡Has completado todos los retos de la ronda!");
+    } else {
+        updateHUD();
+        renderChallenge();
+    }
+}
+
+function finishGame(subtitle) {
+    clearInterval(state.timerInterval);
+    showScreen('result-screen');
+
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('res-score').textContent = state.score;
+    const acc = state.totalItems > 0 ? Math.round((state.correctItems / state.totalItems) * 100) : 0;
+    document.getElementById('res-accuracy').textContent = `${acc}%`;
+    document.getElementById('res-streak').textContent = state.maxStreak;
+
+    if (state.useTimer) {
+        const m = String(Math.floor(state.secondsElapsed / 60)).padStart(2, '0');
+        const s = String(state.secondsElapsed % 60).padStart(2, '0');
+        document.getElementById('res-time').textContent = `${m}:${s}`;
+    } else {
+        document.getElementById('res-time').textContent = 'Sin límite';
+    }
+
+    const list = document.getElementById('review-words-list');
+    if (state.failedWords.length === 0) {
+        list.innerHTML = '<li>🌟 ¡Pleno absoluto! No has cometido ningún error ortográfico en esta partida.</li>';
+    } else {
+        list.innerHTML = state.failedWords.map(w => `<li><strong>${w.word}:</strong> ${w.tip}</li>`).join('');
+    }
+}
+
+function returnToMenu() {
+    clearInterval(state.timerInterval);
+    showScreen('setup-screen');
+}
+
+// Arrancar
+initUI();
+</script>
+</body>
+</html>
